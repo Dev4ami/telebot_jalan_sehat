@@ -54,9 +54,9 @@ RUN find crates -name '*.rs' -exec touch {} + \
 FROM debian:bookworm-slim AS runtime
 
 # libssl3 for native-tls at runtime; ca-certificates so outbound HTTPS (Telegram
-# API, Postgres over TLS) can verify certs.
+# API, Postgres over TLS) can verify certs; curl for the container HEALTHCHECK.
 RUN apt-get update \
-    && apt-get install -y --no-install-recommends ca-certificates libssl3 \
+    && apt-get install -y --no-install-recommends ca-certificates libssl3 curl \
     && rm -rf /var/lib/apt/lists/* \
     && useradd --system --no-create-home --uid 10001 app
 
@@ -73,5 +73,12 @@ ENV BIND=0.0.0.0:8099 \
     RUST_LOG=info
 
 EXPOSE 8099
+
+# Liveness: hit the app's own /api/health (returns "ok"). Uses 127.0.0.1 since
+# the check runs inside the container; the app binds 0.0.0.0:8099. start-period
+# covers the Postgres connect + migrate on first boot.
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+    CMD curl -fsS http://127.0.0.1:8099/api/health || exit 1
+
 USER app
 CMD ["jalan-sehat"]
