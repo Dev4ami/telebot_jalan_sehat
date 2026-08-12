@@ -1,0 +1,15 @@
+[package]
+name = "jalan-sehat-repo-postgres"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+description = "Postgres-backed TicketRepo (sqlx) for the home server."
+
+[dependencies]
+jalan-sehat-core.workspace = true
+async-trait.workspace = true
+sqlx.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt-multi-thread", "macros"] }
+serde_json.workspace = true

@@ -1,0 +1,27 @@
+# systemd unit — combined web dashboard + Telegram bot in ONE process.
+# Pasang: sudo cp deploy/jalan-sehat.service /etc/systemd/system/
+# Sesuaikan: User, dan WorkingDirectory (folder repo di server ini).
+[Unit]
+Description=jalan_sehat (web dashboard + Telegram bot)
+# Butuh Postgres lokal; tunggu DB & jaringan siap dulu.
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=jalan
+# Folder repo di home server. .env dibaca dari sini (dotenvy),
+# static/ ke-resolve dari CARGO_MANIFEST_DIR yang di-bake saat build.
+WorkingDirectory=/opt/jalan_sehat
+ExecStart=/opt/jalan_sehat/target/release/jalan-sehat
+# Semua env (DATABASE_URL, BIND, TELOXIDE_TOKEN, ALLOWED_USER_IDS, RUST_LOG)
+# diambil dari /opt/jalan_sehat/.env. Bot nyala hanya kalau TELOXIDE_TOKEN diisi.
+Restart=on-failure
+RestartSec=3
+# Hardening ringan.
+NoNewPrivileges=true
+ProtectSystem=full
+ProtectHome=false
+
+[Install]
+WantedBy=multi-user.target

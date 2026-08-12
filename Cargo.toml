@@ -1,0 +1,53 @@
+# Workspace root for the jalan_sehat undian manager.
+#
+# Layout (see README.md):
+#   crates/core          -> pure domain logic, no I/O (the "brain")
+#   crates/repo-memory   -> in-memory TicketRepo (dev & tests)
+#   crates/repo-postgres -> Postgres TicketRepo (production)
+#   crates/server        -> axum web API + dashboard/PWA (also a lib)
+#   crates/bot           -> teloxide Telegram bot (also a lib)
+#   crates/wasm          -> core compiled to WASM for the offline PWA
+#   crates/app           -> combined `jalan-sehat` binary: web + bot in one process
+[workspace]
+resolver = "3"
+members = [
+    "crates/core",
+    "crates/repo-memory",
+    "crates/repo-postgres",
+    "crates/server",
+    "crates/wasm",
+    "crates/bot",
+    "crates/app",
+]
+
+[workspace.package]
+edition = "2024"
+version = "0.1.0"
+license = "MIT"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+async-trait = "0.1"
+# sqlx: plaintext + native-tls (SChannel on Windows, no external build deps).
+# TLS at the app layer is optional; over Tailscale/WireGuard the VPN already
+# encrypts, so a local/VPN Postgres can run plaintext (append ?sslmode=disable).
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "tls-native-tls", "postgres"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+axum = "0.8"
+tower-http = { version = "0.6", features = ["fs", "trace", "cors"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+dotenvy = "0.15"
+time = { version = "0.3", features = ["formatting"] }
+wasm-bindgen = "0.2"
+serde-wasm-bindgen = "0.6"
+teloxide = { version = "0.13", features = ["macros"] }
+
+# core is depended on by every other crate via the workspace.
+jalan-sehat-core = { path = "crates/core" }
+jalan-sehat-repo-memory = { path = "crates/repo-memory" }
+jalan-sehat-repo-postgres = { path = "crates/repo-postgres" }
+jalan-sehat-server = { path = "crates/server" }
+jalan-sehat-bot = { path = "crates/bot" }

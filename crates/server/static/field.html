@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<meta name="theme-color" content="#0f1115" />
+<title>Cek Undian (Offline)</title>
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="stylesheet" href="app.css" />
+</head>
+<body>
+<header>
+  <h1>📴 Cek Undian — Mode Lapangan</h1>
+  <div class="event-bar">
+    <span id="status" class="pill">memuat…</span>
+    <button id="syncBtn" class="secondary sm">⬇ Sync dari server</button>
+  </div>
+</header>
+
+<main>
+  <section class="card hot">
+    <h2>Cek Nomor</h2>
+    <form id="lookupForm">
+      <input id="lookupInput" inputmode="numeric" autocomplete="off"
+             placeholder="Ketik nomor…" autofocus />
+      <button type="submit">Cek</button>
+    </form>
+    <div id="lookupResult" class="result"></div>
+
+    <!-- Shown only when a MENANG ticket has no win yet: record one offline. -->
+    <div id="recordWrap" hidden>
+      <form id="recordForm">
+        <label for="prizeInput">Catat menang — hadiah:</label>
+        <div style="display:flex; gap:.5rem">
+          <input id="prizeInput" autocomplete="off" placeholder="mis. Sepeda" />
+          <button type="submit">Catat</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Menang Lapangan <span class="muted">(belum terkirim)</span></h2>
+    <div id="pending" class="muted">Belum ada menang dicatat di lapangan.</div>
+    <button id="pushBtn" class="secondary" hidden style="margin-top:.75rem">⬆ Kirim ke server</button>
+    <p class="muted">
+      Menang yang dicatat offline antre di HP. Saat ada sinyal, tekan kirim untuk
+      push ke server (aman diulang — tidak dobel).
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>Data Tersimpan</h2>
+    <div id="loaded" class="muted">Belum ada snapshot.</div>
+    <p class="muted">
+      Snapshot disimpan di HP (offline). Lookup jalan tanpa internet.
+      Sync ulang saat ada sinyal untuk data terbaru.
+    </p>
+  </section>
+</main>
+
+<script type="module" src="field.js"></script>
+</body>
+</html>

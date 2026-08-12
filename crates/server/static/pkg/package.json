@@ -1,0 +1,17 @@
+{
+  "name": "jalan-sehat-wasm",
+  "type": "module",
+  "description": "WASM bindings exposing core undian logic (lookup, batch parse) to the offline PWA.",
+  "version": "0.1.0",
+  "license": "MIT",
+  "files": [
+    "jalan_sehat_wasm_bg.wasm",
+    "jalan_sehat_wasm.js",
+    "jalan_sehat_wasm.d.ts"
+  ],
+  "main": "jalan_sehat_wasm.js",
+  "types": "jalan_sehat_wasm.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}

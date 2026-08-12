@@ -1,0 +1,14 @@
+[package]
+name = "jalan-sehat-core"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+description = "Pure domain logic for the jalan sehat undian (lottery) manager: models, repo trait, lookup & sync. No I/O."
+
+[dependencies]
+serde.workspace = true
+thiserror.workspace = true
+async-trait.workspace = true
+
+[dev-dependencies]
+serde_json.workspace = true

@@ -1,0 +1,18 @@
+# Cloudflare Tunnel — config contoh.
+# Taruh di: /etc/cloudflared/config.yml  (atau ~/.cloudflared/config.yml)
+#
+# PENTING: cuma expose SERVER (127.0.0.1:8080). JANGAN pernah tambah ingress
+# ke Postgres (5432) atau bot — DB harus tetap tak terjangkau dari internet,
+# bot tak punya port masuk.
+
+# Ganti dengan UUID tunnel-mu (dari `cloudflared tunnel create jalan-sehat`).
+tunnel: 00000000-0000-0000-0000-000000000000
+credentials-file: /etc/cloudflared/00000000-0000-0000-0000-000000000000.json
+
+ingress:
+  # Hostname publik -> web dashboard lokal. HTTPS diurus Cloudflare (edge).
+  # Service worker PWA butuh HTTPS; lewat Tunnel otomatis dapat.
+  - hostname: undian.contoh.com
+    service: http://127.0.0.1:8080
+  # Wajib: catch-all penutup. Selain hostname di atas -> 404.
+  - service: http_status:404

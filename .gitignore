@@ -1,0 +1,15 @@
+# Rust build output
+/target
+
+# Secrets — real env values. Commit .env.example instead.
+.env
+.env.local
+
+# WASM bundle: committed prebuilt so the Docker image (and Coolify) can build
+# without wasm-pack. Regenerate with wasm-pack when core changes, then commit.
+# (intentionally NOT ignored — do not re-add crates/server/static/pkg/ here)
+
+# Editor / OS
+.idea/
+.DS_Store
+*.swp

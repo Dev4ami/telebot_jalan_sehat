@@ -1,0 +1,20 @@
+[package]
+name = "jalan-sehat-app"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+description = "Combined home-server binary: web dashboard + Telegram bot in one process."
+
+[[bin]]
+name = "jalan-sehat"
+path = "src/main.rs"
+
+[dependencies]
+jalan-sehat-core.workspace = true
+jalan-sehat-server.workspace = true
+jalan-sehat-bot.workspace = true
+
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+dotenvy.workspace = true

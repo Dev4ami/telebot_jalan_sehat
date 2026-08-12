@@ -1,0 +1,20 @@
+# Keep the build context small & the image reproducible.
+target/
+**/target/
+.git/
+.env
+*.log
+
+# Editor / OS cruft
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Docs & deploy configs aren't needed inside the image
+deploy/
+README.md
+*.md
+
+# Prebuilt WASM intermediate (the committed static/pkg output is kept)
+crates/wasm/target/

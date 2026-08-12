@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Jalan Sehat — Manajemen Undian</title>
+<link rel="stylesheet" href="app.css" />
+</head>
+<body>
+<header>
+  <h1>🎟️ Manajemen Undian Jalan Sehat</h1>
+  <div class="event-bar">
+    <label>Event:
+      <select id="eventSelect"></select>
+    </label>
+    <button id="newEventBtn" class="secondary">+ Event Baru</button>
+    <a id="exportBtn" class="secondary" href="#">⬇ Export Snapshot</a>
+  </div>
+</header>
+
+<main>
+  <!-- HOT PATH: lookup. Placed first & biggest — used live in the field. -->
+  <section class="card hot">
+    <h2>Cek Nomor Menang</h2>
+    <form id="lookupForm">
+      <input id="lookupInput" inputmode="numeric" autocomplete="off"
+             placeholder="Ketik nomor yang diumumkan…" autofocus />
+      <button type="submit">Cek</button>
+    </form>
+    <div id="lookupResult" class="result"></div>
+  </section>
+
+  <div class="grid">
+    <!-- Input tickets -->
+    <section class="card">
+      <h2>Tambah Kartu</h2>
+      <form id="ticketForm">
+        <label>Pemegang:
+          <select id="holderSelect"></select>
+          <button type="button" id="newHolderBtn" class="secondary sm">+ orang</button>
+        </label>
+        <label>Nomor (boleh range <code>001-060</code>, pisah spasi/koma/enter):
+          <textarea id="numbersInput" rows="4"
+                    placeholder="001-060&#10;0473, 0512&#10;A-9"></textarea>
+        </label>
+        <button type="submit">Tambah</button>
+      </form>
+      <div id="ticketMsg" class="msg"></div>
+    </section>
+
+    <!-- Recap -->
+    <section class="card">
+      <h2>Rekap</h2>
+      <div id="recap"></div>
+      <button id="refreshRecap" class="secondary sm">↻ Muat ulang</button>
+    </section>
+  </div>
+
+  <!-- Wins -->
+  <section class="card">
+    <h2>Daftar Menang</h2>
+    <table id="winsTable">
+      <thead><tr><th>Nomor</th><th>Hadiah</th><th>Pemegang</th><th>Diambil?</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="muted" id="winsEmpty">Belum ada.</p>
+  </section>
+</main>
+
+<!-- record-win dialog -->
+<dialog id="winDialog">
+  <form method="dialog">
+    <h3>Catat Menang</h3>
+    <p>Nomor <b id="winNumber"></b> (<span id="winHolder"></span>)</p>
+    <label>Hadiah: <input id="winPrize" placeholder="Sepeda, kipas…" /></label>
+    <menu>
+      <button value="cancel" class="secondary">Batal</button>
+      <button id="winSave" value="save">Simpan</button>
+    </menu>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>

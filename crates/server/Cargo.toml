@@ -1,0 +1,30 @@
+[package]
+name = "jalan-sehat-server"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+description = "Home-server web dashboard (axum): input cards, lookup, recap, snapshot sync."
+
+[lib]
+name = "jalan_sehat_server"
+path = "src/lib.rs"
+
+[[bin]]
+name = "jalan-sehat-server"
+path = "src/main.rs"
+
+[dependencies]
+jalan-sehat-core.workspace = true
+jalan-sehat-repo-memory.workspace = true
+jalan-sehat-repo-postgres.workspace = true
+
+axum.workspace = true
+tokio.workspace = true
+tower-http.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+dotenvy.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+async-trait.workspace = true
+time.workspace = true

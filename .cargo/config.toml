@@ -1,0 +1,7 @@
+# Windows-only: enlarge the main-thread stack to 8 MiB (matches the Linux
+# default). The MSVC default is 1 MiB, which teloxide's debug-build handler
+# future overflows when a message is polled deeply on the main thread before the
+# first await yield (RUST_MIN_STACK does not affect the main thread). Scoped to
+# the MSVC target, so the Linux server build is unaffected.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "link-arg=/STACK:8388608"]
