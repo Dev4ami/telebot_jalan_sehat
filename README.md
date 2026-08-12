@@ -11,7 +11,7 @@ Bukan alat panitia. Fokusnya **lookup cepat** di lapangan + rekap.
         │                     HOME SERVER (rumah)                      │
         │                                                              │
         │   Postgres ◄──── jalan-sehat (1 proses) ────► Telegram cloud │
-        │   127.0.0.1:5432     │  web :8080  │  bot          │         │
+        │   127.0.0.1:5432     │  web :8099  │  bot          │         │
         └──────────────────────┼─────────────┼───────────────┼─────────┘
                                 │             │               │
                     Cloudflare Tunnel /       │          chat kamu
@@ -97,7 +97,7 @@ cp .env.example .env
 | Var | Dipakai | Default |
 |---|---|---|
 | `DATABASE_URL` | server, bot | kosong → in-memory (dev, tak persist) |
-| `BIND` | server | `127.0.0.1:8080` |
+| `BIND` | server | `127.0.0.1:8099` (di container **harus** `0.0.0.0:8099`) |
 | `TELOXIDE_TOKEN` | bot | wajib untuk bot; kosong → bot mati |
 | `ALLOWED_USER_IDS` | bot | kosong → **tolak semua** (fail-closed) |
 | `RUST_LOG` | semua | `info` |
@@ -124,7 +124,7 @@ cd crates/wasm && wasm-pack build --target web --out-dir ../server/static/pkg &&
 cargo run -p jalan-sehat-app
 ```
 
-Buka **http://127.0.0.1:8080** — dashboard admin. PWA lapangan di **/field.html**.
+Buka **http://127.0.0.1:8099** — dashboard admin. PWA lapangan di **/field.html**.
 
 Bot: isi `TELOXIDE_TOKEN` + `ALLOWED_USER_IDS` di `.env` dulu. Cari user id kamu
 lewat @userinfobot, atau bot balas id-mu saat akses ditolak pertama kali.
@@ -156,8 +156,8 @@ lewat @userinfobot, atau bot balas id-mu saat akses ditolak pertama kali.
 | `0473` (nomor polos) | **hot path** → MENANG (pemegang) / bukan punya kita |
 | `/cek 0473` | sama, eksplisit |
 | `/menang 0473 Sepeda` | catat menang |
-| `/events` | daftar event |
-| `/use 1` | pilih event (per-chat) |
+| `/events` | daftar event → tap buat pilih (per-chat) |
+| `/klaim` | daftar menang → tap toggle diambil, ada tombol hapus |
 | `/recap` | rekap event aktif |
 | `/help` | bantuan |
 
